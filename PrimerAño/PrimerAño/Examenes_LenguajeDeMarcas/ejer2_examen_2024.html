@@ -1,0 +1,260 @@
+<!--Sería correcto el código que te voy a mandar para resolver este enunciado? Es que creo que me falta la parte de las cookies y no se como hacerlo. Me ayudas? : Crear otra página web que muestre en pantalla la lista de productos existentes en la tabla “Productos”.
+Junto a cada producto habrá un botón; al pulsarlo, el producto se añadirá al carrito de la compra, es decir, a la variable sessionStorage.
+Debajo de la lista mostrarás una tabla con el contenido actual del carrito leído de sessionStorage. (4 puntos)
+
+
+Añadir a esa misma página un botón “Confirmar compra”. Al hacer clic:
+a) Comprueba si existe la cookie “carrito_confirmado”.
+Si existe, muestra el mensaje «Ya has confirmado tu carrito recientemente» y no hagas nada más.
+Si no existe:
+- Inserta todos los productos del carrito en la tabla “Ventas”.
+- Crea la cookie carrito_confirmado con una duración de 5 minutos.
+- Vacía el carrito eliminando sessionStorage.
+(4 puntos)-->
+El Código es:
+<!DOCTYPE html> <!-- Indica que es un documento HTML5 -->
+<html>
+<head>
+    <title>Carrito de Compra - Tienda</title>
+    <!-- Se carga jQuery por compatibilidad, aunque no es imprescindible en este script -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <style>
+        /* Estilos visuales de la página */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        #contenedor {
+            width: 80%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #4a4a4a;
+            text-align: center;
+        }
+        #listaProductos, #carritoCompra {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #4a4a4a;
+            color: white;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #btnGuardarVentas {
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .producto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.05);
+        }
+        .exito {
+            color: green;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+        #mensaje {
+            margin-top: 20px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor principal -->
+    <div id="contenedor">
+        <h1>Carrito de Compra - Tienda</h1>
+        <h2>Lista de Productos</h2>
+        <div id="listaProductos">
+            <p>Cargando productos...</p>
+        </div>
+
+        <h2>Carrito de Compra</h2>
+        <div id="carritoCompra">
+            <table id="tablaCarrito">
+                <thead>
+                    <tr><th>ID</th><th>Producto</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button id="btnGuardarVentas">Guardar Ventas</button>
+        </div>
+
+        <div id="mensaje"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM que vamos a usar
+            const listaProductos = document.getElementById('listaProductos');
+            const tablaCarrito = document.getElementById('tablaCarrito').getElementsByTagName('tbody')[0];
+            const btnGuardarVentas = document.getElementById('btnGuardarVentas');
+            const mensajeDiv = document.getElementById('mensaje');
+
+            // Muestra mensajes en pantalla con color verde o rojo
+            function addMessage(message, isError = false) {
+                mensajeDiv.innerHTML = '';
+                const p = document.createElement('p');
+                p.textContent = message;
+                p.className = isError ? 'error' : 'exito';
+                mensajeDiv.appendChild(p);
+                setTimeout(() => mensajeDiv.innerHTML = '', 3000);
+            }
+
+            // Cargar productos desde la base de datos "Tienda"
+            function cargarProductos() {
+                const request = window.indexedDB.open('Tienda', 1);
+                request.onerror = () => listaProductos.innerHTML = '<p class="error">Error al abrir la base de datos</p>';
+                request.onsuccess = function(event) {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('Productos') || !db.objectStoreNames.contains('Ventas')) {
+                        listaProductos.innerHTML = '<p class="error">Faltan las tablas. Crea la base de datos primero.</p>';
+                        return;
+                    }
+                    const store = db.transaction(['Productos'], 'readonly').objectStore('Productos');
+                    store.getAll().onsuccess = function(event) {
+                        const productos = event.target.result;
+                        if (productos.length === 0) {
+                            listaProductos.innerHTML = '<p>No hay productos disponibles</p>';
+                            return;
+                        }
+                        listaProductos.innerHTML = '';
+                        productos.forEach(function(producto) {
+                            const div = document.createElement('div');
+                            div.className = 'producto-item';
+                            const span = document.createElement('span');
+                            span.textContent = producto.nomProducto;
+                            const btn = document.createElement('button');
+                            btn.textContent = 'Añadir al carrito';
+                            btn.onclick = () => agregarAlCarrito(producto);
+                            div.appendChild(span);
+                            div.appendChild(btn);
+                            listaProductos.appendChild(div);
+                        });
+                    };
+                };
+            }
+
+            // Agrega un producto al carrito (sessionStorage)
+            function agregarAlCarrito(producto) {
+                let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
+                if (!carrito.some(item => item.id === producto.id)) {
+                    carrito.push(producto);
+                    sessionStorage.setItem('carrito', JSON.stringify(carrito));
+                    actualizarTablaCarrito();
+                    addMessage(`Producto ${producto.nomProducto} añadido al carrito`);
+                } else {
+                    addMessage(`El producto ${producto.nomProducto} ya está en el carrito`, true);
+                }
+            }
+
+            // Actualiza la tabla del carrito con los productos actuales
+            function actualizarTablaCarrito() {
+                tablaCarrito.innerHTML = '';
+                const carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
+                if (carrito.length === 0) {
+                    const fila = document.createElement('tr');
+                    const celda = document.createElement('td');
+                    celda.colSpan = 2;
+                    celda.textContent = 'El carrito está vacío';
+                    celda.style.textAlign = 'center';
+                    fila.appendChild(celda);
+                    tablaCarrito.appendChild(fila);
+                    return;
+                }
+                carrito.forEach(function(producto) {
+                    const fila = document.createElement('tr');
+                    const tdId = document.createElement('td');
+                    tdId.textContent = producto.id;
+                    const tdNombre = document.createElement('td');
+                    tdNombre.textContent = producto.nomProducto;
+                    fila.appendChild(tdId);
+                    fila.appendChild(tdNombre);
+                    tablaCarrito.appendChild(fila);
+                });
+            }
+
+            // Guarda las ventas del carrito en la tabla 'Ventas' de IndexedDB
+            function guardarVentas() {
+                // Crear cookie que indica que se ha pagado
+                document.cookie = "carrito_confirmado=true; max-age=10"; // Cookie válida por 5 min
+                const carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
+                if (carrito.length === 0) {
+                    addMessage('No hay productos en el carrito para guardar', true);
+                    return;
+                }
+                const request = window.indexedDB.open('Tienda', 1);
+                request.onerror = () => addMessage('Error al abrir la base de datos', true);
+                request.onsuccess = function(event) {
+                    const db = event.target.result;
+                    const transaction = db.transaction(['Ventas'], 'readwrite');
+                    const store = transaction.objectStore('Ventas');
+                    let guardadas = 0;
+                    carrito.forEach(function(producto) {
+                        const req = store.put(producto);
+                        req.onsuccess = function() {
+                            guardadas++;
+                            if (guardadas === carrito.length) {
+                                addMessage('Ventas guardadas correctamente');
+                                sessionStorage.removeItem('carrito');
+                                actualizarTablaCarrito();
+                            }
+                        };
+                        req.onerror = () => addMessage(`Error al guardar ${producto.nomProducto}`, true);
+                    });
+                };
+            }
+
+            // Eventos iniciales
+            btnGuardarVentas.addEventListener('click', guardarVentas);
+            cargarProductos();
+            actualizarTablaCarrito();
+        });
+    </script>
+</body>
+</html>

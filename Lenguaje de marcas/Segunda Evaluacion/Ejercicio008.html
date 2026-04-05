@@ -1,0 +1,63 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear un objeto y meterlo en el body</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+  $(document).ready(function(){
+        //  Crear los 4 objetos img directamente
+        let img1 = $("<img>", {src: "../Primera Evaluacion/imagenes/bufanda.jpg"})
+        let img2 = $("<img>", {src: "../Primera Evaluacion/imagenes/calcetines.jpg"})
+        let img3 = $("<img>", {src: "../Primera Evaluacion/imagenes/camisa.jpg"})
+        let img4 = $("<img>", {src: "../Primera Evaluacion/imagenes/pantalon.jpg"})
+
+        //  Colocar las imágenes en las celdas de la tabla
+        $("td").eq(0).append(img1);
+        $("td").eq(1).append(img2);
+        $("td").eq(2).append(img3);
+        $("td").eq(3).append(img4);
+
+   });
+</script>
+
+<style>
+table{
+    border-collapse: collapse;
+    width: 200px;
+    height: 200px;
+}
+
+td{
+    border: 2px solid black;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    cursor: pointer;
+}
+
+img{
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+}
+
+</style>
+
+<body>
+    <table>
+    <tr>
+        <td></td>
+        <td></td>
+   </tr>
+
+    <tr>
+        <td></td>
+        <td></td>
+   </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear un objeto y meterlo en el body</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+  $(document).ready(function(){
+
+        let img1 = $("<img>", {src: "imagenes/bufanda.jpg"})
+        let img2 = $("<img>", {src: "imagenes/calcetines.jpg"})
+        let img3 = $("<img>", {src: "imagenes/camisa.jpg"})
+        let img4 = $("<img>", {src: "imagenes/pantalon.jpg"})
+
+
+        $("td").eq(0).append(img1);
+        $("td").eq(1).append(img2);
+        $("td").eq(2).append(img3);
+        $("td").eq(3).append(img4);
+
+          $(document).mousemove(function(event){
+            $('#texto3').text(event.clientX + " - " + event.clientY);  
+            $('#texto4').text(event.pageX + " - " + event.pageY);          
+             });
+
+            $(this).click(function(event){
+            $("img").animate({width: '90px', height: '90px'}, 2000)
+   
+            });
+
+            $("#ocultar").click(function(event){
+            $("img").hide(4000)
+             });
+
+            $("#mostrar").click(function(event){
+            $("img").show(4000)
+            });
+    });
+</script>
+
+<style>
+table{
+    border-collapse: collapse;
+    width: 200px;
+    height: 200px;
+}
+
+td{
+    border: 2px solid black;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    cursor: pointer;
+}
+
+td:hover{
+    background-color: blueviolet;
+}
+
+img{
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+}
+
+</style>
+
+<body>
+    <table>
+    <tr>
+        <td></td>
+        <td></td>
+   </tr>
+
+    <tr>
+        <td></td>
+        <td></td>
+   </tr>
+    </table>
+
+    <div id="texto3"></div>
+    <div id="texto4"></div>
+
+    <input type="button" id="ocultar" value="Click para ocultar elementos">
+      <br><br><br><br>
+   <input type="button" id="mostrar" value="Click para mostrar elementos">
+
+
+   
+</body>
+</html>

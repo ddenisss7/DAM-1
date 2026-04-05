@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <title> Mostrar la posición del ratón</title>
+        <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+        <script language="JavaScript">
+            $(document).ready(function(){
+                $("#Texto").text("Buenos dias, caballeros");
+                $("#Texto").html("<input type=button value='Hola que tal'>")
+                $(document).mousemove(function(event){
+                    $("#Texto3").text(event.clientX + "-" + event.clientY);
+
+                });
+        });
+
+        </script>
+    
+    </head>
+
+    <body>
+
+        <div id="Texto"></div>
+        <div id="Texto2"></div>
+        <div id="Texto3"></div>
+        <div id="Texto4"></div>
+
+
+
+
+
+
+
+    </body>
+</html>

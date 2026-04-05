@@ -1,0 +1,129 @@
+<!--DAVID MAICAS VALERO- Este examen se debe desarrollar en Visual Studio Code, usando la extensión Live Server, ya que las cookies no funcionan correctamente sin un entorno de servidor.
+Todos los datos que manejes serán “id” y “nomProducto”.
+Realizar un programa que cree una base de datos llamada “Tienda” con dos tablas:
+“Productos” con los campos id y nomProducto (siendo id la clave).
+“Ventas” con los mismos campos.
+Además, inserta automáticamente 10 productos hortofrutícolas en la tabla “Productos”.  (2 puntos)-->
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Creación de la base de datos: Tienda</title>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    </head>
+    <body>
+        <div id="contenedor">
+            <h1>Crear la base de datos Tienda</h1>
+            <p>Se va a crear la base de datos "Tienda" con las tablas "Productos" y "Ventas" y va a insertar 10 productis hortofrutícolas</p>
+            <button id="crearBD">Crear Base de Datos e Insertar Productos</button>
+            <div id="resultado"></div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+            
+            const btnCrearBD = document.getElementById('crearBD');
+            const resultado = document.getElementById('resultado');
+
+            // REQUISITO 1: Lista de productos que se van a insertar en la base de datos. Como se indica en el enunciado, se maneja con id y nomProducto
+            const productosHortofruta = [
+                { id: 1, nomProducto: "Zanahoria" },
+                { id: 2, nomProducto: "Pimiento" },
+                { id: 3, nomProducto: "Plátano" },
+                { id: 4, nomProducto: "Tomate" },
+                { id: 5, nomProducto: "Cebolla" },
+                { id: 6, nomProducto: "Naranja" },
+                { id: 7, nomProducto: "Manzana" },
+                { id: 8, nomProducto: "Patata" },
+                { id: 9, nomProducto: "Lechuga" },
+                { id: 10, nomProducto: "Fresa" }
+            ];
+
+            
+            function addMessage(message, isError = false) {
+                const p = document.createElement('p');
+                p.textContent = message;
+                p.className = isError ? 'error' : 'exito';
+                resultado.appendChild(p);
+            }
+
+            
+            btnCrearBD.addEventListener('click', function() {
+                resultado.innerHTML = ''; 
+
+                // REQUISITO 2: Abrimos o creamos la base de datos "Tienda" 
+                const request = window.indexedDB.open('Tienda', 1);
+
+                // Si es la primera vez (o se sube versión), se crean las tablas
+                request.onupgradeneeded = function(event) {
+                    const db = event.target.result;
+                    addMessage("Creando la estructura de la base de datos...");
+
+                    // REQUISITO 3: Creamos la tabla "Productos" con los campos id y nomproducto
+                    if (!db.objectStoreNames.contains('Productos')) {
+                        db.createObjectStore('Productos', { keyPath: 'id' }); // Siendo id la clave
+                        addMessage("Tabla 'Productos' creada correctamente.");
+                    }
+
+                    // REQUISITO 4: Creamos la tabla "Ventas" con los mismos campos
+                    if (!db.objectStoreNames.contains('Ventas')) {
+                        db.createObjectStore('Ventas', { keyPath: 'id' }); // Siendo id la clave
+                        addMessage("Tabla 'Ventas' creada correctamente.");
+                    }
+                };
+
+                // Si hay un error al abrir la base de datos
+                request.onerror = function(event) {
+                    addMessage("Error al abrir la base de datos: " + event.target.errorCode, true);
+                };
+
+                // Si se abre correctamente
+                request.onsuccess = function(event) {
+                    const db = event.target.result;
+                    addMessage("Base de datos abierta correctamente.");
+
+                    // Creamos una transacción de escritura en la tabla Productos
+                    const transaction = db.transaction(['Productos'], 'readwrite');
+                    const store = transaction.objectStore('Productos');
+
+                    
+                    store.clear().onsuccess = function() {
+                        addMessage("Tabla 'Productos' limpiada correctamente.");
+
+                        let insertedCount = 0;
+
+                        // Insertamos cada producto uno a uno
+                        productosHortofruta.forEach(function(producto) {
+                            const request = store.add(producto);
+
+                            request.onsuccess = function() {
+                                insertedCount++;
+                                addMessage(`Producto ${producto.nomProducto} insertado correctamente.`);
+
+                                // Si se insertan todos, sale este mensaje:
+                                if (insertedCount === productosHortofruta.length) {
+                                    addMessage("Se han insertado todos los productos correctamente.");
+                                }
+                            };
+
+                            request.onerror = function() {
+                                addMessage(`Error al insertar el producto ${producto.nomProducto}.`, true);
+                            };
+                        });
+                    };
+
+                    // Si la transacción termina correctamente, sale este mensaje
+                    transaction.oncomplete = function() {
+                        addMessage("Transacción completada correctamente.");
+                    };
+
+                    // Esto en caso de error
+                    transaction.onerror = function(event) {
+                        addMessage("Error en la transacción: " + event.target.errorCode, true);
+                    };
+                };
+            });
+        });
+    </script>
+</body>
+</html>

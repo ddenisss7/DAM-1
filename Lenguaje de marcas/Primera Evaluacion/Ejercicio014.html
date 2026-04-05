@@ -1,0 +1,151 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina de los numeros</title>
+
+    <style type="text/css">
+        a{
+            font-family:sans-serif;
+            font-weight:bold;
+            text-decoration:none;
+            font-size:72px;
+        }
+
+        div{
+            position: absolute;
+        }
+
+        h3{
+            color: red;
+            font-family:sans-serif;
+            text-align: center;
+            margin-top: 5px;
+            margin-left: 5px;
+        }
+
+        p{
+            margin-left: 10px;
+            margin-right: 10px;
+            text-align: justify;
+            font-size: 11t;
+            font-family: arial;
+            font-weight: bold;
+        }
+
+        .pregunta{
+            left: 150px;
+            top: 80px;
+            width: 300px;
+            height: 200px;
+            border-width: 6px;
+            border-radius: 15px;
+            border-style: groove;
+            box-shadow: 15px;;
+            margin-top: 10px;
+            
+        }
+
+        #cero{color:red}
+        #uno{color:lime}
+        #dos{color:blue}
+        #tres{color:green}
+        #cuatro{color:magenta}
+        #cinco{color:aquamarine}
+        #seis{color: peru;}
+        #siete{color: teal;}
+        #ocho{color: springgreen;}
+        #nueve{color: plum;}
+
+    </style>
+    
+    <script language="JavaScript">
+        actual = 1;
+        var respuestas = [7, 8, 2, 0];
+        var acertadas = [0, 0, 0, 0];
+
+        function pasar(){
+            if(((event.key == 's') || (event.key == 'S')) && (actual < 6)){
+              document.getElementById("pagina" + actual).style.visibility = "hidden"
+              actual++
+              document.getElementById("pagina" + actual).style.visibility = "visible"
+            }
+
+             if(((event.key == 'a') || (event.key == 'A')) && (actual > 1)){
+              document.getElementById("pagina" + actual).style.visibility = "hidden"
+              actual--
+              document.getElementById("pagina" + actual).style.visibility = "visible"
+            }
+        }
+
+        function cotejar(numero){
+         
+           if(respuestas[actual - 3] == numero){
+                alert("Bien hecho");
+                acertadas[actual - 3] = 1;
+                cont = 0;
+            
+                while(cont < acertadas.length && acertadas[cont] == 1){
+                    cont++;
+                    
+                }
+
+                if(cont == acertadas.length){
+                    alert("Lo terminaste correctamente");
+                }
+
+                
+           } else {
+            alert("Mal hecho");
+           }
+
+           
+          
+        }
+    </script>
+
+</head>
+<body onkeypress="pasar()">
+    <div style="left: 200px; top: 0px;"><a href="#" onclick="cotejar(0)" return false; id="cero">0</a></div>
+    <div style="left: 20px; top: 75px;"><a href="#" onclick="cotejar(1)" id="uno">1</a></div>
+    <div style="left: 480px; top: 100px;"><a href="#" onclick="cotejar(2)"  id="dos">2</a></div>
+    <div style="left: 100px; top: 125px;"><a href="#" onclick="cotejar(3)" id="tres">3</a></div>
+    <div style="left: 550px; top: 150px;"><a href="#" onclick="cotejar(4)" id="cuatro">4</a></div>
+    <div style="left: 10px; top: 175px;"><a href="#" onclick="cotejar(5)" id="cinco">5</a></div>
+    <div style="left: 475px; top: 200px;"><a href="#" onclick="cotejar(6)" id="seis">6</a></div>
+    <div style="left: 100px; top: 225px;"><a href="#" onclick="cotejar(7)" id="siete">7</a></div>
+    <div style="left: 25px; top: 300px;"><a href="#" onclick="cotejar(8)" id="ocho">8</a></div>
+    <div style="left: 500px; top: 300px;"><a href="#" onclick="cotejar(9)" id="nueve">9</a></div>
+
+    <div id="pagina1" class="pregunta">
+        <h3>Bienvenido a la página de los números</h3>
+        <p>Para cambiar de página, pulsa la tecla "s/S" para pasar a la siguiente
+            pregunta y la tecla "a/A" para retroceder</p>
+    </div>
+
+    <div id="pagina2" class="pregunta" style="visibility:hidden;">
+        <p>Para entrar en la página de los números, tendrás que averiguar la combinación
+            de acceso.</p>
+
+        <p>Se formularán 4 preguntas. para hallar la conbinacion de acceso, haz click
+            sobre el numero que corresponda a cada pregunta. Cuanto tengas las cuatro, habrás
+            encontrado la <strong>clave</strong> de entrada </p>
+       
+    </div>
+
+    <div id="pagina3" class="pregunta" style="visibility:hidden;">
+        <p>Tengo 18 años, réstale 3, después suma 6 y por último divide por 3. ¿Qué cifra sale?</p>
+    </div>
+
+    <div id="pagina4" class="pregunta" style="visibility:hidden;">
+        <p>Si cortas una manzana por la mitad, despues cortas cada mitad de nuevo en dos
+            y cada una de estas mitades de nuevo en dos. ¿Cuantos trozos de manzana tendrías? </p>
+    </div>
+    
+    <div id="pagina5" class="pregunta" style="visibility:hidden;"><p>Igual que 16 es a hexadecimal y 8 es a octal, este numero es a binario</p></div>
+
+     <div id="pagina6" class="pregunta" style="visibility:hidden;"><p>Multiplicame o dividime, pero siempre seré yo. ¿Que número soy?</p></div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!--Crear una web en la que una imagen se pueda mover dentro de un párrafo DIV, utilizando las flechas del teclado. -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento de imagen con teclado</title>
+    <style type="text/css">
+        body{
+            margin-left: 30%; 
+        }
+        #contenedorDelDiv {
+            width: 500px;
+            height: 300px;
+            border: 2px solid #000;
+            position: relative;
+            overflow: hidden;   /*Aunque no hayamos dado el overflow, utilizo esta herramienta para que la imagen no se me salga del borde del contenedor por abajo*/ 
+        }
+        #imagenAguacate {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: 100px;  
+            left: 100px; 
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>¡¡¡Usa las flechas para mover la imagen!!! ¡Verás como no sale del contenedor!</h1>
+
+<div id="contenedorDelDiv">
+    
+    <img id="imagenAguacate" src="Imagenes\imagen1.png" alt="Imagen de un aguacate">
+</div>
+
+<script type="text/javascript">
+    
+    var imagen = document.getElementById("imagenAguacate");
+    var contenedor = document.getElementById("contenedorDelDiv");
+
+    
+    var posicionX = imagen.offsetLeft;
+    var posicionY = imagen.offsetTop;
+
+    
+    function moverImagen(e) {
+        var distancia = 10; 
+        switch (e.key) {
+            case "ArrowUp": 
+                if (posicionY > 0) posicionY -= distancia; 
+                break;
+            case "ArrowDown": 
+                if (posicionY < contenedorDelDiv.offsetHeight - imagenAguacate.height) posicionY += distancia; 
+                break;
+            case "ArrowLeft": 
+                if (posicionX > 0) posicionX -= distancia; 
+                break;
+            case "ArrowRight": 
+                if (posicionX < contenedorDelDiv.offsetWidth - imagenAguacate.width) posicionX += distancia; 
+                break;
+        }
+
+        
+        imagenAguacate.style.left = posicionX + "px";
+        imagenAguacate.style.top = posicionY + "px";
+    }
+    window.addEventListener("keydown", moverImagen);
+</script>
+
+</body>
+</html>

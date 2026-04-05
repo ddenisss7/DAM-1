@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style type="text/css">
+
+.bloque1{
+
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    width: 300px;
+
+    background-color: rgb(144, 224, 255);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+    transition: background-color 0.5s;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.5s;
+    transform: scale(1);
+}
+
+
+.bloque1:hover{
+    background-color: rgb(251, 249, 242);
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+}
+
+.bloque2{
+    position: absolute;
+    top: 50px;
+    left: 600px;
+    width: 300px;
+
+    background-color: rgb(144, 224, 255);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+    transition: background-color 0.5s;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.5s;
+    transform: scale(1);
+}
+
+.bloque2:hover{
+    background-color: rgb(251, 249, 242);
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+}
+
+body{
+    background-image: /*imagenes/fondo.jpg*/ url(imagenes/bernabeu.jpg);
+    background-size: cover;
+}
+</style>
+
+<script languague="JavaScript">
+    function cambiar(){
+       
+        if(j1.className == "bloque1"){
+            j1.className = "bloque2";
+            j2.className = "bloque1";
+    }
+    else{
+            j1.className = "bloque1";
+            j2.className = "bloque2";
+        }
+}
+
+</script>
+
+<body>
+    <div id="j1" class="bloque1" align="center">
+        <img src="imagenes/mbappe.png" height="150" style="margin: 20px;" alt="">
+        <p align="justify" style="margin: 20px;">
+            Mbappé marcó más goles que Cristiano Ronaldo (33) y batió el récord de Iván Zamorano (37) de máximo goleador en temporada debut con el club merengue, anotando 44 goles en 59 partidos, ganando el Trofeo Pichichi de LaLiga y la Bota de Oro Europea, convirtiéndose así en el segundo futbolista francés en la historia en ganar dichos reconocimientos después de que lo ganaran sus compatriotas Karim Benzema y Thierry Henry 
+    </div>
+
+    <div id="j2" class="bloque2" align="center">
+        <img src="imagenes/arda.png" height="150" style="margin: 20px;" alt="">
+        <p align="justify" style="margin: 20px;">
+            El 6 de julio de 2023 fue traspasado al Real Madrid C. F.[9]​ El precio de la operación fue de 20 millones de euros fijos más 10 variables y un 20% de una futura venta.[10]​ Debutó el 6 de enero de 2024 en un partido de Copa del Rey, contra la Arandina C. F., después de haber sufrido tres lesiones desde su llegada.[11]​ Marcó su primer gol el 10 de marzo contra el R. C. Celta de Vigo en la liga española.[12]​
+        </p>
+    </div>
+
+    <button onclick="cambiar()"  class="boton">
+        Cambiar
+    </button>
+</body>
+</html>

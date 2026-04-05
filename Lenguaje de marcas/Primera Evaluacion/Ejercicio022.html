@@ -1,0 +1,61 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semaforo</title>
+
+    <style>
+        img{
+            width: 100px;
+        }
+    </style>
+
+    <script>
+
+        
+        function rojo(){
+            document.getElementById("rojo").style.display = "";
+            document.getElementById("amarillo").style.display = "none";
+            document.getElementById("verde").style.display = "none";
+
+            let i = setInterval(() => {
+                clearInterval(i);
+                amarillo();
+            }, 10000);
+        }
+
+        function amarillo(){
+            document.getElementById("rojo").style.display = "none";
+            document.getElementById("amarillo").style.display = "";
+            document.getElementById("verde").style.display = "none";
+
+            let i = setInterval(() => {
+                clearInterval(i);
+                verde();
+            }, 2000);
+        }
+
+        function verde(){
+            document.getElementById("rojo").style.display = "none";
+            document.getElementById("amarillo").style.display = "none";
+            document.getElementById("verde").style.display = "";
+
+            let i = setInterval(() => {
+                clearInterval(i);
+                rojo();
+            }, 15000);
+        }
+
+    </script>
+</head>
+
+<body onload="rojo()">
+    <h1>Semáforo</h1>
+
+    <div>
+        <img id="rojo" src="imagenes/rojo.png">
+        <img id="amarillo" src="imagenes/amarillo.png">
+        <img id="verde" src="imagenes/verde.png">
+    </div>
+</body>
+</html>

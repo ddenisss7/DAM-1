@@ -1,0 +1,38 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<script>
+    function reloj(){
+        var fecha = new Date();
+        var horaStr = "",
+
+        horaStr = ((fecha.getHours() < 10)?"0":"") + fecha.getHours() + ":";
+        horaStr += ((fecha.getMinutes() < 10)?"0":"") + fecha.getMinutes() + ":";
+        horaStr += ((fecha.getSeconds() < 10)?"0":"") + fecha.getSeconds();
+
+        cadena.value = horaStr;
+
+        //tambien se puede:
+        //var horas = (fecha.getHours() < 10 ? "0" : "") + fecha.getHours();
+        //var minutos = (fecha.getMinutes() < 10 ? "0" : "") + fecha.getMinutes();
+        //var segundos = (fecha.getSeconds() < 10 ? "0" : "") + fecha.getSeconds();
+        //var horaStr = horas + ":" + minutos + ":" + segundos;
+    }
+
+    function parar(){
+        clearInterval(intervalo);
+    }
+</script>
+
+
+<body onload="intervalo=setInterval('reloj()', 1000)">
+    <h1 align="center">Reloj digital</h1>
+    <input align="center" id="cadena" size="10px" type="text">
+    <input type="button" value="Parar el reloj" onclick="parar()">
+</body>
+</html>

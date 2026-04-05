@@ -1,0 +1,59 @@
+<!--Crear una página HTML con una lista de elementos (<ul> con varios <li>). Luego, utilizando jQuery:
+Al hacer clic en un elemento de la lista, debe cambiar su color de fondo a amarillo.
+Si se vuelve a hacer clic en el mismo elemento, debe volver a su color inicial.
+Agrega un botón que, al pulsarlo, oculte todos los elementos de la lista que estén resaltados en amarillo.
+-->
+
+<html>
+
+    <head>
+        <title>Ejercicio1_DavidMaicas_Lista Interactiva</title>
+        <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+        <script language="JavaScript">
+            $(document).ready(function() {
+
+                //CREO UNA FUNCIÓN EN EL QUE AL HACER CLICKK EN UN ELEMENTO DE #miLista LO VUELVA AMARILLO O SI YA LO ES, QUE LO VUELVA NORMAL
+                $("#miLista li").click(function() {
+                    if ($(this).css("background-color") == "rgb(255, 255, 0)") {
+                        $(this).css("background-color", "");
+                    } else {
+                        $(this).css("background-color", "yellow");
+                    }
+                });
+
+                // CREO UNA FUNCIÓN PARA EL BOTÓN QUE OCULTA EN EL QUE SE OCULTE A LOS ELEMENTOS AMARILLOS
+                $("#botonOcultar").click(function() {
+                    $("#miLista li").each(function() {
+                        if ($(this).css("background-color") == "rgb(255, 255, 0)") {
+                            $(this).hide(1000);
+                        }
+                    });
+                });
+
+                // OPCIONAL: CREO UNA FUNCIÓN PARA EL BOTÓN QUE MUESTRA QUE RESETEE O MUESTRE TODOS LOS ELEMENTOS OCULTOS
+                $("#botonMostrar").click(function() {
+                    $("#miLista li").show(1000);
+                });
+            });
+        </script>
+    </head>
+
+    <body>
+        <h1>LA SUPER LISTA INTERACTIVA DE DAVID</h1>
+        
+        <ul id="miLista">
+            <li>Elemento 1</li>
+            <li>Elemento 2</li>
+            <li>Elemento 3</li>
+            <li>Elemento 4</li>
+            <li>Elemento 5</li>
+            <li>Elemento 6</li>
+        </ul>
+        
+        <div class="botones">
+            <button id="botonOcultar">Ocultar elementos resaltados</button>
+            <button id="botonMostrar">Mostrar todos</button>
+        </div>
+    </body>
+    
+    </html>

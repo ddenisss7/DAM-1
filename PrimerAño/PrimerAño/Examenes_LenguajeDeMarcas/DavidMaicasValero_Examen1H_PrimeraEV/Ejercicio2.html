@@ -1,0 +1,68 @@
+<!--Crear una web en la que haya tres "inputs", uno para el rojo, otro para el verde y el tercero para el azul, en los que el usuario pueda meter valores entre 0 y 255. En la parte de abajo crearás un párrafo y modificarás su color de fondo con los valores de los "input"-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Web de tres inputs</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #resultado { 
+            width: 300px;
+            height: 100px;
+            margin: 20px auto;
+            line-height: 100px;
+            border: 1px solid #000;
+            border-radius: 5px;
+            color: #fff;
+        }
+
+        input {
+            width: 50px;
+            margin: 10px;
+            text-align: center;
+        }
+    </style>
+    <script>
+        function cambiarDeColor() {
+            
+            let rojo = document.getElementById("rojo").value;
+            let verde = document.getElementById("verde").value;
+            let azul = document.getElementById("azul").value;
+
+            
+            let color = `rgb(${rojo}, ${verde}, ${azul})`;
+            document.getElementById("resultado").style.backgroundColor = color;
+            ColorActual.textContent = `El color actual es el formado por los números: ${color}`;
+        }
+    </script>
+</head>
+<body>
+    <h1>¡Para modificar el color de fondo, ingresa en cada cuadradito un valor entre 0 y 255!</h1>
+
+    
+    <label for="rojo" style="color: red;">Rojo:</label>
+    <input type="number" id="rojo" min="0" max="255" placeholder="0"><br>
+
+    <label for="verde" style="color: green;">Verde:</label>
+    <input type="number" id="verde" min="0" max="255" placeholder="0"><br>
+
+    <label for="azul" style="color: blue;">Azul:</label>
+    <input type="number" id="azul" min="0" max="255" placeholder="0"><br>
+
+    
+    <button onclick="cambiarDeColor()">Cambiar color</button>
+
+    
+    <p id="resultado">¡SORPRESA! ¡FUNCIONA!</p>
+    <br><br>
+    <p id="ColorActual"></p>
+</body>
+</html>

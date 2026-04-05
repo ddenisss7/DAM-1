@@ -1,0 +1,27 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function cambiar(){
+            kiki.src = "imagenes/arda.png"
+        }
+
+        function noCambiar(){
+            kiki.src = "imagenes/mbappe.png"
+        }
+    </script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <h1 align="center">Eventos onmouseout y onmouseover</h1>
+    <img id="kiki" src="imagenes/mbappe.png" width="200px" height="200px" alt="" onmouseover="cambiar()" onmouseout="noCambiar()">
+</body>
+</html>

@@ -1,0 +1,14 @@
+.contenedor{
+    float: left;
+    width: 600px;
+    height: 500px;
+    border: 5px solid #f8cbff;
+    border-radius: 0px 7px 7px 7px;
+    background: linear-gradient(#be33ff, #ff4a80cc);
+
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(#e8b7ff, #f87aa0cc);
+}

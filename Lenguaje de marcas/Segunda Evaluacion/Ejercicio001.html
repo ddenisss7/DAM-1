@@ -1,0 +1,31 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Página con jQuery Local</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#texto1').text('Buenos dias caballero');
+        $('#texto2').html('<input type=button value="Haz click">');
+        $(document).mousemove(function(event){
+            $('#texto3').text(event.clientX + " - " + event.clientY);  
+            $('#texto4').text(event.pageX + " - " + event.pageY);          
+        });
+    });
+</script>
+
+
+
+<body>
+    <h1>Contenido de mi página</h1>
+    <div id="texto1"></div>
+    <div id="texto2"></div>
+    <div id="texto3"></div>
+    <div id="texto4"></div>
+    
+</body>
+</html>

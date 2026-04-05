@@ -1,0 +1,27 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Añadir botones, metodo append</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+  $(document).ready(function(){
+    $("#divAnimado1").append($("<input>").attr("type", "button").attr("value", "Hola caracola"));
+    $("#divAnimado2").append($("<button>").text("Probando"));
+   });
+</script>
+
+<style>
+
+
+</style>
+
+<body>
+    
+    <div id="divAnimado1"></div>
+    <div id="divAnimado2"></div>
+</body>
+</html>

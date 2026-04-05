@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style type="text/css">
+.val{
+    width: 70px;
+    height: 75px;
+    background-color: rgb(156, 195, 195);
+}
+
+.noval{
+    width: 70px;
+    height: 75px;
+    background-color: rgb(201, 166, 234);
+}
+
+
+
+</style>
+
+<script language="JavaScript">
+    var n=0;
+    function cambiar(){
+        if(event.srcElement.className == "val"){
+            n++;
+            if(n%2==0)
+            event.srcElement.innerHTML = "<img src=imagenes/circulo.png height=75 width=70>" ;
+            else
+        //srcElement es el elemento donde se ha producido el evento
+        //className el nombre de la clase
+            event.srcElement.innerHTML = "<img src=imagenes/x.png height=75 width=70>" ;
+    }
+    }
+</script>
+
+<body onclick="cambiar()">
+    <h1 align="center">TRES EN RAYA FASE DOS</h1>
+    <table align="center" border="5" cellspacing="5">
+        <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+         <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+         <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+    </table>
+</body>
+</html>

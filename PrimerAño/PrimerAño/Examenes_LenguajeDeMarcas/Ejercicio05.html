@@ -1,0 +1,75 @@
+<html>
+<head>
+    <title>TIENDA ONLINE</title>
+    <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+    <link rel="stylesheet" href="Estilos3.css" type="text/css" />
+    <script>
+        function mostrar(){
+            if(sessionStorage.length == 0) // Si no hay nada en el carrito
+                    cesta.innerHTML = "<h5>No hay productos en el carrito</h5>"; // Muestra mensaje
+            else 
+                    cesta.innerHTML = "<table class=pro width=90%><tr><th>PRODUCTO</th><th>UNIDADES</th><th>ELIMINAR</th></tr></table>";// Muestra la tabla de productos
+            for(i=0; i < sessionStorage.length; i++) // Recorre el carrito
+                        cesta.innerHTML += "<table class=pro width=90%><tr><td>" + sessionStorage.key(i) + "</td><td>" + sessionStorage.getItem(sessionStorage.key(i)) + "</td><td><input type=button value=Quitar onclick=eliminar('" + sessionStorage.key(i) + "')></td></tr></table>"; // Muestra el producto y la cantidad
+                            }
+
+        function almacenar(codigo) {
+            if(sessionStorage.getItem(codigo) == null) // Si no existe el carrito
+                sessionStorage.setItem(codigo, 1);// Almacena el producto y la cantidad
+            else
+                sessionStorage.setItem(codigo, parseInt(sessionStorage.getItem(codigo)) + 1); // Incrementa la cantidad del producto
+            mostrar(); // Muestra el carrito
+            }
+        function eliminar(codigo) {
+            if(sessionStorage.getItem(codigo) == 1) // Si el producto tiene una unidad
+                sessionStorage.removeItem(codigo); // Elimina el producto del carrito
+            else 
+                sessionStorage.setItem(codigo, parseInt(sessionStorage.getItem(codigo)) - 1); // Decrementa la cantidad del producto
+                mostrar(); // Muestra el carrito
+            }
+    </script>
+</head>
+
+<body>
+    <div id="principal">
+        <h1>TIENDA ONLINE</h1>
+        <div id="productos">
+            <table>
+                <tr><th>IMAGEN</th><th>DESCRIPCION</th><th>COMPRAR</th></tr>
+                <tr>
+                    <td><img src="imagenes/asus.webp"></td>
+                    <td><span id="d1">Portátil ASUS TUF Gaming A15</span></td>
+                    <td><input type="button" value="Comprar" onclick="almacenar('ASUS')"></td>
+                </tr>
+                <tr>
+                    <td><img src="imagenes/amd.webp"></td>
+                    <td><span id="d2">Procesador AMD Ryzen 7 9800X3D 4.7/5.2GHz</span></td>
+                    <td><input type="button" value="Comprar" id="b2"></td>
+                </tr>
+                <tr>
+                    <td><img src="imagenes/monitor.webp"></td>
+                    <td><span id="d3">Monitor AOC 24G4XE 23.8" LED Fast IPS FullHD 180Hz G-Sync Compatible</span></td>
+                    <td><input type="button" value="Comprar" id="b3"></td>
+                </tr>
+                <tr>
+                    <td><img src="imagenes/grafica.webp"></td>
+                    <td><span id="d4">MSI GeForce RTX 4060 VENTUS 2X BLACK OC 8GB GDDR6 DLSS3</span></td>
+                    <td><input type="button" value="Comprar" id="b4"></td>
+                </tr>
+                <tr>
+                    <td><img src="imagenes/sobremesa.webp"></td>
+                    <td><span id="d5">Ordenador Sobremesa PcCom Ready Intel Core i5-12400F / 32 GB / 1TB SSD / RTX 4060</span></td>
+                    <td><input type="button" value="Comprar" id="b5"></td>
+                </tr>
+            </table>
+        </div>
+        <div id="carrito">
+            <h4>Este es el carrito de la compra</h4>
+            <div id="Cesta"></div>
+            <div id="Total"></div>
+        </div>
+        <div id="pie"> </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    display: inline-block;
+    padding: 10px;
+    border: 1px outset #375F85;
+    background-color: #375F85;
+    color: white;
+    width: 120px;
+    position: relative;
+    margin: -2px;
+    cursor: pointer;
+    text-align: center;
+}
+
+#menu {
+    text-align: center;
+    margin: 50px auto;
+    font-family: Arial, sans-serif;
+}
+
+
+.submenu {
+    position: absolute;
+    top: 40px;
+    left: 1px;
+    box-shadow: 0px 5px 5px #000;
+    border-radius: 0px 0px 10px 10px;
+    display: none;
+    animation-duration: 2s;
+    z-index: 100;
+}
+
+.submenu li:last-child {
+    border-radius: 0px 0px 10px 10px;
+}
+
+.submenu > li {
+    display: block;
+    background-color: yellow; 
+    width: 80px; 
+    height: 20px;
+    line-height: 20px;
+    padding: 8px;
+    margin-bottom: 2px;
+    transition: all 0.5s ease-in-out;
+}
+
+
+#menu li:hover ul {
+    display: block;
+    animation-name: submenuAnimation;
+}
+
+
+@keyframes submenuAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    25% {
+        background-color: yellow;
+    }
+    50% {
+        background-color: red;
+        transform: scale(1.1);
+    }
+    75% {
+        background-color: orange;
+    }
+    100% {
+        opacity: 1;
+        background-color: yellow;
+        transform: scale(1);
+    }
+}
+
+
+.submenu > li:hover {
+    background-color: #ff6b6b;
+    color: white;
+    transform: scale(1.15);
+    width: 120px; /
+    transition: all 0.3s ease;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    z-index: 101;
+    text-shadow: 1px 1px 2px black;
+}
+
+
+#menu > li:hover {
+    background-color: #4a7baa;
+    transition: background-color 0.3s ease;
+}
+
+
+.submenu > li {
+    animation: colorTransition 3s ease infinite;
+    transition: width 0.5s ease-in-out, height 0.5s ease-in-out, background-color 0.5s;
+}
+
+@keyframes colorTransition {
+    0% {
+        background-color: yellow;
+    }
+    50% {
+        background-color: red;
+    }
+    100% {
+        background-color: yellow;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+#menu > li {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#menu > li:hover {
+    transform: translateY(-3px);
+}

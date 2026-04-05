@@ -1,0 +1,55 @@
+<html>
+<html lang="en">
+<head>
+<title>Ejercicio1</title>
+
+<script>
+    function mostrarEdad(valor){
+        verEdad.innerHTML = valor;
+    }
+</script>
+
+</head>
+
+<body>
+<form action="" method="post">
+    <h2>Formulario HTML5</h2>
+    <p>
+        Nombre:<input type="text" name="nombre" autofocus required>
+    </p>
+
+    <p>
+        E-mail:<input type="email" name="email" placeholder="Introduzca su email..." id="">
+    </p>
+
+    <p>
+        Edad:<input type="range" min="18" max="70" value="35" name="edad" onchange="mostrarEdad(this.value)" ><span id="verEdad"></span>
+    </p>
+
+    <p>
+        Color Favorito:<input type="color" name="color" id="">
+    </p>
+
+    <p>
+        Web <input type="url" name="Web" id="" autocomplete="on">
+    </p>
+
+    <p>
+        Nº par de 0 a 10:<input type="number" name="par" id="" min="0" max="10" step="2"> 
+    </p>
+
+    <p>
+        Destinario:<input type="email" name="Destinario" list="listaDestinarios"  required>
+        <datalist id="listaDestinarios">
+            <option value="admin@salesianos.edu">Admin</option>
+            <option value="alvaro.juan@salesianos.edu">Alvaro Juan</option>
+            <option value="agustin.solen@salesianos.edu">Agustin</option>
+        </datalist>
+    </p>
+
+    <p>
+        <input type="submit" value="Entregar">
+    </p>
+</form>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+
+<script>
+    function operar(){
+       switch(operacion.value){
+            case "+":
+                resultado.innerHTML =parseInt(operando1.value) + parseInt(operando2.value);
+                break;
+            case "-":
+                resultado.innerHTML =parseInt(operando1.value) - parseInt(operando2.value);
+                   break;
+            case "*":
+                resultado.innerHTML =parseInt(operando1.value) * parseInt(operando2.value);
+                   break;
+            case "/":
+                resultado.innerHTML =parseInt(operando1.value) / parseInt(operando2.value);
+                   break;
+       }
+
+    }
+</script>
+
+
+<body>
+   <table align="center" border="1">
+        <tr>
+            <td><input id="operando1" type="text"></td>
+            <td><select name="" id="operacion">
+
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+
+            </select></td>
+            <td><input id="operando2" type="text"></td>
+            <td><input onclick="operar()" type="button" value="="></td>
+            <td id="resultado" width="100px"></td>
+                
+            
+        </tr>
+   </table>
+</body>
+</html>

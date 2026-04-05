@@ -1,0 +1,33 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Página con jQuery Local</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+$(document).ready(inicializacionEventos)
+      
+    function inicializacionEventos(){
+        var objetos = $("a");
+        // asi funciona el .length (3 as) alert(objetos.length);
+        objetos.mouseover(entrarMouse)
+    }
+
+    function entrarMouse(){
+        $(this).css("background-color", "#F00");
+    }
+    
+</script>
+
+
+
+<body>
+    <a href="https://www.marca.com/">Marca</a>
+    <a href="https://as.com/">AS</a>
+    <a href="https://www.eldiario.es/">El diario</a>
+    
+</body>
+</html>

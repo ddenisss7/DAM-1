@@ -1,0 +1,80 @@
+@startuml
+abstract class Persona {
+  - identificador: String
+  - nombre: String
+  - telefono: String
+  - correo: String
+}
+
+class Cliente {
+  - direccionPrincipal: String
+}
+
+class Repartidor {
+  - zonaAsignada: String
+  - tipoVehiculo: String
+}
+
+Persona <|-- Cliente
+Persona <|-- Repartidor
+
+class Restaurante {
+  - identificador: String
+  - nombreComercial: String
+  - direccion: String
+  - horario: String
+}
+
+class Producto {
+  - nombre: String
+  - descripcion: String
+  - precio: float
+  - disponibilidad: boolean
+}
+
+Restaurante "1" *-- "*" Producto
+
+class Pedido {
+  - numero: int
+  - fecha: Date
+  - estado: String
+  - costeTotal: float
+}
+
+class LineaPedido {
+  - cantidadSolicitada: int
+  - subtotal: float
+}
+
+Pedido "1" *-- "*" LineaPedido
+LineaPedido "*" -- "1" Producto
+
+Cliente "1" -- "*" Pedido
+Repartidor "1" -- "*" Pedido
+
+interface MetodoPago {
+  + procesarPago(): boolean
+}
+
+class Tarjeta {
+  - numeroTarjeta: String
+  - fechaCaducidad: String
+}
+
+class PayPal {
+  - correoCuenta: String
+}
+
+MetodoPago <|.. Tarjeta
+MetodoPago <|.. PayPal
+
+Pedido "*" -- "1" MetodoPago
+
+class Resena {
+  - puntuacion: int
+  - comentario: String
+}
+
+Cliente "1" -- "*" Resena
+Restaurante "1" -- "*" Resena
+@enduml

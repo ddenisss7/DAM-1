@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajando con estilos DOS</title>
+    <style type="text/css">
+        h1{margin-left:0.25in; color: navy; font-size: 24pt;}
+        h2{margin-left:0.5in; color: red; font-size: 18pt;}
+        p{margin-left:0.75in; color: blue; font-size: 12pt;}
+    </style>
+
+    <script language="JavaScript">
+        alert(parrafo2);
+        function ampliar(){
+            if( parrafo2.style.display  == "none")
+                parrafo2.style.display  = "";
+            else
+                parrafo2.style.display  = "none";
+
+            //alert
+            //entra comillas texto
+            //.tagName como se llama el objeto
+
+            ( parrafo2.style.display  == "none")
+                parrafo3.style.display  = "none";
+        }
+
+        
+         
+        function ampliar2(){
+            if( parrafo3.style.display  == "none")
+                parrafo3.style.display  = "";
+            else
+                parrafo3.style.display  = "none";
+        }
+
+    </script>
+
+</head>
+<body>
+    <h1 onclick="ampliar()">Remplazando dinamicamente</h1>
+    <h2 onclick="ampliar2()" id="parrafo2" style="display: none;">Esta es la segunda cabecera</h2>
+    <p id="parrafo3" style="display: none;">Esto es lo que vas a ver si haces click
+        sobre ambas caberceras. Es similar en estilo al software
+        de presentacion, en que el contenido se muestra segun
+        las acciones del usuario.
+    </p>
+</body>
+</html>

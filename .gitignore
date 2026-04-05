@@ -1,0 +1,5 @@
+# Ignorar el token que bloquea la subida
+token.txt
+
+# Ignorar archivos comprimidos
+*.zip

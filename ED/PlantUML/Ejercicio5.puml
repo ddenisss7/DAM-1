@@ -1,0 +1,84 @@
+@startuml
+interface JuegoCompetitivo {
+  + validarNormasTorneo(): boolean
+}
+
+abstract class Videojuego {
+  - titulo: String
+  - genero: String
+  - plataforma: String
+}
+
+class JuegoEstrategia {
+  - tipoEstrategia: String
+}
+
+class JuegoDisparos {
+  - perspectiva: String
+}
+
+Videojuego <|-- JuegoEstrategia
+Videojuego <|-- JuegoDisparos
+
+JuegoCompetitivo <|.. JuegoEstrategia
+JuegoCompetitivo <|.. JuegoDisparos
+
+abstract class Usuario {
+  - alias: String
+  - correo: String
+  - fechaRegistro: Date
+}
+
+class Jugador {
+  - ranking: int
+  - pais: String
+}
+
+class Organizador {
+  + crearTorneo()
+  + gestionarReglas()
+}
+
+Usuario <|-- Jugador
+Usuario <|-- Organizador
+
+class Torneo {
+  - identificador: String
+  - nombre: String
+  - fechaInicio: Date
+  - fechaFin: Date
+  - premioEconomico: float
+}
+
+class Partida {
+  - codigo: String
+  - ronda: int
+  - duracionEstimada: int
+}
+
+class Resultado {
+  - marcador: String
+  - ganador: String
+}
+
+Organizador "1" -- "*" Torneo
+Torneo "1" *-- "*" Partida
+Partida "1" -- "1" Resultado
+
+class Inscripcion {
+  - fecha: Date
+  - estadoAceptacion: String
+  - puntosAcumulados: int
+}
+
+Jugador "1" -- "*" Inscripcion
+Torneo "1" -- "*" Inscripcion
+
+class Equipo {
+  - nombre: String
+  - numeroMaximoMiembros: int
+}
+
+Equipo "*" -- "*" Jugador
+Partida "1" -- "*" Equipo
+@enduml

@@ -1,0 +1,43 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estilos y Persiana</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+  $(document).ready(function(event){
+        $("#caja").css(
+            {   width:"200px",
+                height:"40px",
+                backgroundColor:"yellow",
+                borderStyle: "solid",
+                borderWidth: "3px",
+                fontFamily:"Verdana",
+                padding: "20px",
+                fontSize:"12px",
+                textAlign:"center",
+                color: "black"
+
+            }
+        );
+        $("#boton").click(function(){
+            $("#caja").slideUp(3000, function(){
+                $("#caja").slideDown(3000)
+            });
+        });
+   });
+</script>
+
+
+<style type="text/css">
+
+</style>
+
+<body>
+    <input type="button" id="boton" value="Empezar">
+    <div id="caja">Bienvenidos al aula de 1H</div>
+</body>
+</html>

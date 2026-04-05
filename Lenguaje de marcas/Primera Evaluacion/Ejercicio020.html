@@ -1,0 +1,64 @@
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLamarada</title>
+    <style>
+        img{
+            position: absolute;
+        }
+
+    </style>
+
+    <script>
+        var objeto = null;
+
+        function cargar(){
+            if(event.srcElement.className == "movil"){
+                objeto = event.srcElement;
+            }
+        }
+
+        function mover(){
+            if(objeto != null){
+                objeto.style.left = event.x - 75; //ASI LO TIENES QUE HACER EN EL EXAMEN, YO TE AVISARE (NO LO HAGAS CON EVENT.CLIENTX Y EVENT.CLIENTY)
+                objeto.style.top = event.y - 75;
+            }
+        }
+
+        function soltar(){
+
+            if( !(((parseInt(objeto.style.left) + objeto.width) < (parseInt(papelera.style.left))) ||
+            ((parseInt(objeto.style.left)) > (parseInt(papelera.style.left) + papelera.style.width)) ||
+            ((parseInt(objeto.style.top) + objeto.height) < (parseInt(papelera.style.top))) ||
+            ((parseInt(objeto.style.top)) > (parseInt(papelera.style.top) + papelera.style.height))) ){
+
+            alert("Has metido la ropa en la papelera");
+            objeto.style.display = "none";
+            }
+
+
+            else{
+            objeto = null;
+
+            } 
+
+        }
+    </script>
+
+</head>
+<body onmousedown="cargar()" onmousemove="mover()" onmouseup="soltar()">
+
+    <img src="imagenes/papelera.jpg" alt="" id="papelera" width="150px" height="150px" style="left: 500px; top: 600px;">
+
+    <img src="imagenes/camisa.jpg" alt="" id="imagen2" width="150px" height="150px" style="left: 300px; top: 50px;"class="movil">
+    <img src="imagenes/pantalon.jpg" alt="" id="imagen1" width="150px" height="150px" style="left: 50px; top: 50px;"class="movil">
+    <img src="imagenes/calcetines.jpg" alt="" id="imagen3" width="150px" height="150px" style="left: 500px; top: 200px;"class="movil">
+    <img src="imagenes/bufanda.jpg" alt="" id="imagen4" width="150px" height="150px" style="left: 700px; top: 50px;"class="movil">
+
+    <img src="imagenes/cerilla.jpg" alt="" id="cerilla" width="150px" height="150px" style="left: 900px; top: 500px;"class="movil">
+    
+   
+</body>
+</html>

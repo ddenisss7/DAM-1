@@ -1,0 +1,53 @@
+<html>
+
+<head>
+    <title>Menus con listas</title>
+    <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="jquery015.css">
+    <script type="text/javascript">
+        $(document).ready(function(){
+            $(".contenedor div").hide();
+            $(".contenedor div:first").show();
+            $("ul.tabs li:first").addClass("activa");
+            $("ul.tabs li").click(function(){
+                $("ul.tabs li ").removeClass("activa");
+                $(this).addClass("activa");
+                $(".contenedor div").hide();
+                var activatab = $(this).find("a").attr("href");
+                $(activatab).show();
+            });
+        });
+    </script>
+<style type="text/css">
+
+</style>
+</head>
+<body>
+    <table align="center">
+        <tr>
+            <td>
+                <ul class="tabs">
+                    <li><a href="#tab1">Menú 1</a></li>
+                    <li><a href="#tab2">Menú 2</a></li>
+                    <li><a href="#tab3">Menú 3</a></li>
+                    <li><a href="#tab4">Menú 4</a></li>
+                </ul>
+                <div class="contenedor">
+                    <div id="tab1">
+                        CONTENIDO 1
+                    </div>
+                    <div id="tab2">
+                        CONTENIDO 2
+                    </div>
+                    <div id="tab3">
+                        CONTENIDO 3
+                    </div>
+                    <div id="tab4">
+                        CONTENIDO 4
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

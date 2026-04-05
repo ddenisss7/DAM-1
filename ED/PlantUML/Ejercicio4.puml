@@ -1,0 +1,72 @@
+@startuml
+interface AtencionSanitaria {
+  + atenderPersona()
+}
+
+abstract class Empleado {
+  - id: String
+  - nombre: String
+  - apellidos: String
+  - salario: float
+}
+
+class Medico {
+  - especialidad: String
+  - numeroColegiado: String
+}
+
+class Enfermero {
+  - unidadAsignada: String
+}
+
+Empleado <|-- Medico
+Empleado <|-- Enfermero
+
+AtencionSanitaria <|.. Medico
+AtencionSanitaria <|.. Enfermero
+
+class Paciente {
+  - numeroHistorial: String
+  - nombre: String
+  - fechaNacimiento: Date
+  - grupoSanguineo: String
+}
+
+class Consulta {
+  - fecha: Date
+  - motivo: String
+  - observaciones: String
+}
+
+Paciente "1" -- "*" Consulta
+Medico "1" -- "*" Consulta
+
+class Receta {
+  - codigo: String
+  - fechaEmision: Date
+  - indicacionesGenerales: String
+}
+
+class MedicamentoPrescrito {
+  - nombre: String
+  - dosis: String
+  - frecuencia: String
+}
+
+Consulta "1" -- "1" Receta
+Receta "1" *-- "*" MedicamentoPrescrito
+
+class Habitacion {
+  - numero: int
+  - planta: int
+  - tipo: String
+}
+
+class Ingreso {
+  - fechaIngreso: Date
+  - fechaAlta: Date
+}
+
+Paciente "1" -- "*" Ingreso
+Habitacion "1" -- "*" Ingreso
+@enduml

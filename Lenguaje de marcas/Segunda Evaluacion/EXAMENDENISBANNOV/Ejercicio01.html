@@ -1,0 +1,52 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 01</title>
+</head>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script language="JavaScript">
+  $(document).ready(function(){
+      $("#crear1").click(function(){
+        let div1 = $("<div>Caja Numero X</div>")
+        $("div").eq(0).append(div1);
+      });
+      
+      $("#ocultar").click(function(event){
+            $("div").hide(4000)
+        });
+
+   });
+
+   $(document).ready(inicializacionEventos)
+      
+    function inicializacionEventos(){
+        var objetos = $("div1");
+        objetos.mouseover(entrarMouse)
+    }
+
+    function entrarMouse(){
+        $(this).css("background-color", "#F00");
+    }
+</script>
+
+<style>
+div{
+    margin-top: 5px;
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+}
+
+
+</style>
+
+<body>
+    <table>
+    <input type="button" value="Crear caja" id="crear1">
+    <div style="background-color: white;"></div>
+    </table>
+</body>
+</html>

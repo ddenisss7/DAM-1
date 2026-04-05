@@ -1,0 +1,62 @@
+@startuml
+interface Prestable {
+  + verificarDisponibilidad(): boolean
+}
+
+class Usuario {
+  - numeroSocio: String
+  - nombre: String
+  - direccion: String
+  - telefono: String
+}
+
+class Empleado {
+  - identificadorProfesional: String
+  - nombre: String
+  - turno: String
+}
+
+class BibliotecarioJefe {
+  - despachoAsignado: String
+}
+
+Empleado <|-- BibliotecarioJefe
+
+class Estanteria {
+  - codigo: String
+  - planta: int
+  - seccion: String
+}
+
+abstract class Material {
+  - codigo: String
+  - titulo: String
+  - anioPublicacion: int
+}
+
+class Libro {
+  - ISBN: String
+  - numeroPaginas: int
+}
+
+class Revista {
+  - numeroEdicion: int
+  - periodicidad: String
+}
+
+Material <|-- Libro
+Material <|-- Revista
+Prestable <|.. Libro
+
+Estanteria "1" -- "*" Material
+
+class Prestamo {
+  - fechaInicio: Date
+  - fechaDevolucionPrevista: Date
+  - estado: String
+}
+
+Prestamo "*" -- "1" Usuario
+Prestamo "*" -- "1" Empleado
+Prestamo "*" -- "1" Material
+@enduml

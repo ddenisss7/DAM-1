@@ -1,0 +1,88 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabla color</title>
+
+    <style>
+        table {
+            border-radius: 15px;
+        }
+
+        td {
+            border-color: black;
+            border-radius: 15px;
+            border-width: 5px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            width: 80px;
+            height: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        button {
+            border-radius: 15px;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .rojo { background-color: red; color: white; }
+        .azul { background-color: blue; color: white; }
+        .verde { background-color: green; color: white; }
+        .amarillo { background-color: yellow; color: black; }
+    </style>
+
+    <script>
+        let colorElegido = 'red'; // color por defecto
+
+        function cambiar(event) {
+            event.target.style.backgroundColor = colorElegido;
+        }
+
+        function inicializar() {
+            let celdas = document.getElementsByClassName('color');
+            for (let i = 0; i < celdas.length; i++) {
+                celdas[i].onclick = cambiar;
+            }
+
+            document.getElementsByClassName('rojo')[0].onclick = function(){ colorElegido = 'red'; };
+            document.getElementsByClassName('azul')[0].onclick = function(){ colorElegido = 'blue'; };
+            document.getElementsByClassName('verde')[0].onclick = function(){ colorElegido = 'green'; };
+            document.getElementsByClassName('amarillo')[0].onclick = function(){ colorElegido = 'yellow'; };
+        }
+    </script>
+</head>
+
+<body onload="inicializar()">
+    <table border="8px" align="center" width="300px" cellspacing="20px" cellpadding="20px">
+        <tr>
+            <td class="color"></td>
+            <td class="color"></td>
+            <td class="color"></td>
+        </tr>
+        <tr>
+            <td class="color"></td>
+            <td class="color"></td>
+            <td class="color"></td>
+        </tr>
+        <tr>
+            <td class="color"></td>
+            <td class="color"></td>
+            <td class="color"></td>
+        </tr>
+        <tr>
+            <td class="color"></td>
+            <td class="color"></td>
+            <td class="color"></td>
+        </tr>
+        <tr>
+            <td><button class="rojo">Rojo</button></td>
+            <td><button class="azul">Azul</button></td>
+            <td><button class="verde">Verde</button></td>
+            <td><button class="amarillo">Amarillo</button></td>
+        </tr>
+    </table>
+</body>
+</html>

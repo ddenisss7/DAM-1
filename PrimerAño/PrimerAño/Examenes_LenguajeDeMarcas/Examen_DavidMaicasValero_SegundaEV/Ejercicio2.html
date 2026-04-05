@@ -1,0 +1,96 @@
+<!--Crea una página web con un div de 200x200 píxeles que tenga un borde negro y un color de fondo rojo al inicio. Además, coloca en la parte superior tres botones de color rojo, azul y verde.
+Cuando se haga clic en un botón, el div debe desaparecer poco a poco en 2 segundos.
+Una vez que el div haya desaparecido, tiene que volver a aparecer pero con el color de fondo del botón que has pulsado en otros 2 segundos.
+-->
+
+<html>
+    <head>
+        <title>Ejercicio2_DavidMaicas_DivCambioColor</title>
+        <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+        <script language="JavaScript">
+            $(document).ready(function() {        
+                $(".boton").click(function() {
+
+                    //GUARDO EL COLOR SELECCIONADO MEDIANTE EL EVENTO CLICK EN UNA VARIABLE
+                    var colorElegido = $(this).css("background-color");
+                    
+                    //HAGO QUE EL DIV DESAPAREZCA LENTAMENTE CON FADEOUT, CONCRETAMENTE CON 2 SEGUNDOS DE RETARDO MIENTRAS CAMBIA DE COLOR AL GUARDADO EN LA VARIABLE
+                    $("#miDiv").fadeOut(2000, function() {
+                        $(this).css("background-color", colorElegido);
+                    
+                    //APARECE CON FADEIN DE MANERA GRADUAL, EN DOS SEGUNDOS
+                        $(this).fadeIn(2000);
+                    });
+                });
+            });
+        </script>
+        <style type="text/css">
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                text-align: center;
+            }
+
+            h1 {
+                color: #333;
+            }
+
+            #controles {
+                margin: 20px 0;
+                font-family: Arial, Helvetica, sans-serif;
+                color: white;
+            }
+
+            .boton{
+                width: 80px;
+                height: 30px;
+                margin: 0 10px;
+                border: 1px solid #333;
+                cursor: pointer;
+                display: inline-block;
+                border-radius: 5px;
+                box-shadow: 2px 2px 5px #999;
+            }
+
+            #BotonRojo {
+                background-color: red;
+            }
+
+            #BotonAzul{
+                background-color: blue;
+            }
+
+            #BotonVerde{
+                background-color: green;
+            }
+
+            #miDiv{
+                width: 200px;
+                height: 200px;
+                background-color: red;
+                border: 2px solid black;
+                margin: 0 auto;
+                box-shadow: 3px 3px 8px #666;
+            }
+
+            .instrucciones {
+                margin-top: 30px;
+                color: #666;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>El fantástico Div que cambia de color</h1>
+        <div id="controles">
+            <div id="BotonRojo" class="boton">Rojo</div>
+            <div id="BotonAzul" class="boton">Azul</div>
+            <div id="BotonVerde" class="boton">Verde</div>
+        </div>
+
+        <div id="miDiv"></div>
+        <div id="Instrucciones">
+            <p>Haz click en cualquiera de los botones para cambiar de color</p>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Almacenamiento de Contactos con IndexedDB</title>
+        <link rel="stylesheet" href="../css/estilos.css">
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Crear o abrir la base de datos
+                var request = window.indexedDB.open("contactos", 1); // Corregido: windows -> window
+
+                // Manejar errores
+                request.onerror = function(event) {
+                    console.error("Error al abrir la base de datos", event);
+                };
+                //Obtener los datos de la base de datos
+                var transaction = db.transaction(["contactos"], "readonly");
+                var store = transaction.objectStore("contactos");
+                var cursorRequest = store.openCursor();
+
+                cursorRequest.onsuccess = function(event) {
+                    var cursor = event.target.result;
+                    if (cursor) {
+                        //Crear un elemento de la lista para cada contacto
+                        var li = document.createElement("li");
+                        li.textContent = 'ID: ${cursor.value.id}, Nombre: ${cursor.value.nombre}, Telefono: ${cursor.value.telefono}, Email: ${cursor.value.email}';
+                        contactosList.appendChild(li);
+                        cursor.continue();
+                        }
+                    };
+            });
+
+        </script>
+    </head>
+    <body>
+
+    </body>
+</html>

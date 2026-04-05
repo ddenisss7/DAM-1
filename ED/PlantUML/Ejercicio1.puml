@@ -1,0 +1,68 @@
+@startuml
+interface Evaluable {
+  + calcularNotaFinal()
+}
+
+class Usuario {
+  - identificador: String
+  - nombre: String
+  - correo: String
+  - contrasena: String
+}
+
+class Estudiante {
+  - progresoGeneral: float
+}
+
+class Instructor {
+  - especialidadProfesional: String
+  - biografiaPublica: String
+}
+
+Usuario <|-- Estudiante
+Usuario <|-- Instructor
+
+class Curso {
+  - codigo: String
+  - titulo: String
+  - descripcion: String
+  - precio: float
+}
+
+class Leccion {
+  - titulo: String
+  - contenidoTextual: String
+  - duracionMinutos: int
+}
+
+Instructor "1" -- "*" Curso
+Curso "1" *-- "*" Leccion
+
+class Matricula {
+  - fechaInscripcion: Date
+  - porcentajeAvance: float
+  - completado: boolean
+}
+
+Estudiante "1" -- "*" Matricula
+Curso "1" -- "*" Matricula
+
+abstract class Actividad {
+  - titulo: String
+  - puntuacionMaxima: float
+}
+
+class Cuestionario {
+  - numeroPreguntas: int
+}
+
+class Tarea {
+  - fechaLimite: Date
+}
+
+Curso "1" *-- "*" Actividad
+Evaluable <|.. Actividad
+
+Actividad <|-- Cuestionario
+Actividad <|-- Tarea
+@enduml

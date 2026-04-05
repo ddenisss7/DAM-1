@@ -1,0 +1,38 @@
+<html>
+<head>
+    <title>Ejercicio019 - Robin Hood</title>
+    <style type="text/css">
+        img {
+            position:absolute;
+        }
+
+
+
+    </style>
+    <script language="JavaScript">
+        function moverR() {
+            robin.style.top = event.y - 75;
+        }
+        function moverGlobo(){
+            globo.style.top = parseInt(globo.style.top) - 5;
+            if(parseInt(globo.style.top) < -100) 
+            globo.style.top = "800px";
+            flecha.style.right = parseInt(flecha.style.right) + 10;
+
+
+        }
+        function cargarFlecha() {
+            flecha.style.right = "120";
+            flecha.style.top = parseInt(robin.style.top) + 60;
+        }
+
+        
+    </script>
+</head>
+
+<body onload="setInterval('moverGlobo()', 50)" onmousemove="moverR()" onclick="cargarFlecha()">
+    <img id="robin" src="Imagenes/robin.jpg" height="150" style="right:20px">
+    <img id ="globo" src="Imagenes/globo.png" width="50" height="100" style="right:1300px; top:800">
+    <img id="flecha" src="Imagenes/flecha.png" width="120" height="15" style="right:120px; top:-900px">
+</body>
+</html>

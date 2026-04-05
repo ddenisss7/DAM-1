@@ -1,0 +1,182 @@
+<!DOCTYPE html> <!-- Indicamos que es un documento HTML5 -->
+<html>
+<head>
+    <title>Crear Base de Datos Tienda</title>
+
+    <!-- Cargamos jQuery (aunque aquí no se usa realmente) -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+
+    <!-- Estilos para que la página tenga buen diseño -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        #contenedor {
+            width: 80%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #4a4a4a;
+            text-align: center;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .exito {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor central de la web -->
+    <div id="contenedor">
+        <h1>Crear Base de Datos Tienda</h1>
+        <p>Esta página creará la base de datos "Tienda" con las tablas "Productos" y "Ventas", e insertará 10 productos hortofrutícolas.</p>
+        <button id="crearBD">Crear Base de Datos e Insertar Productos</button>
+        <div id="resultado"></div>
+    </div>
+
+    <!-- Lógica con JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Guardamos referencias al botón y al contenedor de mensajes
+            const btnCrearBD = document.getElementById('crearBD');
+            const resultado = document.getElementById('resultado');
+
+            // Lista de productos que se van a insertar en la base de datos
+            const productosHortofruta = [
+                { id: 1, nomProducto: "Tomate" },
+                { id: 2, nomProducto: "Lechuga" },
+                { id: 3, nomProducto: "Zanahoria" },
+                { id: 4, nomProducto: "Pimiento" },
+                { id: 5, nomProducto: "Cebolla" },
+                { id: 6, nomProducto: "Patata" },
+                { id: 7, nomProducto: "Manzana" },
+                { id: 8, nomProducto: "Naranja" },
+                { id: 9, nomProducto: "Plátano" },
+                { id: 10, nomProducto: "Fresa" }
+            ];
+
+            // Función para mostrar mensajes (verde si todo bien, rojo si hay error)
+            function addMessage(message, isError = false) {
+                const p = document.createElement('p');
+                p.textContent = message;
+                p.className = isError ? 'error' : 'exito';
+                resultado.appendChild(p);
+            }
+
+            // Cuando se hace clic en el botón de crear base de datos
+            btnCrearBD.addEventListener('click', function() {
+                resultado.innerHTML = ''; // Limpiamos los mensajes anteriores
+
+                // Abrimos o creamos la base de datos "Tienda"
+                const request = window.indexedDB.open('Tienda', 1);
+
+                // Si es la primera vez (o se sube versión), se crean las tablas
+                request.onupgradeneeded = function(event) {
+                    const db = event.target.result;
+                    addMessage("Creando la estructura de la base de datos...");
+
+                    // Creamos la tabla "Productos"
+                    if (!db.objectStoreNames.contains('Productos')) {
+                        db.createObjectStore('Productos', { keyPath: 'id' });
+                        addMessage("Tabla 'Productos' creada correctamente.");
+                    }
+
+                    // Creamos la tabla "Ventas"
+                    if (!db.objectStoreNames.contains('Ventas')) {
+                        db.createObjectStore('Ventas', { keyPath: 'id' });
+                        addMessage("Tabla 'Ventas' creada correctamente.");
+                    }
+                };
+
+                // Si hay un error al abrir la base de datos
+                request.onerror = function(event) {
+                    addMessage("Error al abrir la base de datos: " + event.target.errorCode, true);
+                };
+
+                // Si se abre correctamente
+                request.onsuccess = function(event) {
+                    const db = event.target.result;
+                    addMessage("Base de datos abierta correctamente.");
+
+                    // Creamos una transacción de escritura en la tabla Productos
+                    const transaction = db.transaction(['Productos'], 'readwrite');
+                    const store = transaction.objectStore('Productos');
+
+                    // Limpiamos la tabla antes de insertar
+                    store.clear().onsuccess = function() {
+                        addMessage("Tabla 'Productos' limpiada correctamente.");
+
+                        let insertedCount = 0;
+
+                        // Insertamos cada producto uno a uno
+                        productosHortofruta.forEach(function(producto) {
+                            const request = store.add(producto);
+
+                            request.onsuccess = function() {
+                                insertedCount++;
+                                addMessage(`Producto ${producto.nomProducto} insertado correctamente.`);
+
+                                // Si ya se insertaron todos
+                                if (insertedCount === productosHortofruta.length) {
+                                    addMessage("Se han insertado todos los productos correctamente.");
+                                }
+                            };
+
+                            request.onerror = function() {
+                                addMessage(`Error al insertar el producto ${producto.nomProducto}.`, true);
+                            };
+                        });
+                    };
+
+                    // Si la transacción termina correctamente
+                    transaction.oncomplete = function() {
+                        addMessage("Transacción completada correctamente.");
+                    };
+
+                    // Si hay un error general en la transacción
+                    transaction.onerror = function(event) {
+                        addMessage("Error en la transacción: " + event.target.errorCode, true);
+                    };
+                };
+            });
+        });
+    </script>
+</body>
+</html>

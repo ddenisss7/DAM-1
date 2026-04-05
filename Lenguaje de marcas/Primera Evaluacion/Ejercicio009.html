@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style type="text/css">
+.val{
+    width: 70px;
+    height: 75px;
+    background-color: rgb(156, 195, 195);
+}
+
+.noval{
+    width: 70px;
+    height: 75px;
+    background-color: rgb(201, 166, 234);
+}
+
+
+
+</style>
+
+<script language="JavaScript">
+    function cambiar(){
+        if(event.srcElement.className == "val")
+        //srcElement es el elemento donde se ha producido el evento
+        //className el nombre de la clase
+            event.srcElement.className = "noval"
+    }
+</script>
+
+<body onclick="cambiar()">
+    <h1 align="center">TRES EN RAYA</h1>
+    <table align="center" border="5" cellspacing="5">
+        <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+         <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+         <tr>
+            <td class="val"></td><td class="val"></td><td class="val"></td>
+        </tr>
+
+    </table>
+</body>
+</html>

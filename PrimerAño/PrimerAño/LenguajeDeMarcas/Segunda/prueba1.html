@@ -1,0 +1,118 @@
+<html>
+
+<head>
+    <title>Tabla con Imágenes</title>
+    <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+    <script language="JavaScript">
+        // Vector para almacenar los objetos de imagen
+        var imagenes = [];
+        
+        $(document).ready(function() {
+            // Cargar las imágenes en el vector al cargar la página
+            cargarImagenes();
+            
+            // Asignar evento click a las celdas de la tabla
+            $("td").click(function() {
+                // Verificar si la celda ya tiene una imagen
+                if ($(this).children().length === 0) {
+                    // Obtener un índice aleatorio para seleccionar una imagen del vector
+                    var indiceAleatorio = Math.floor(Math.random() * imagenes.length);
+                    
+                    // Clonar la imagen seleccionada para no eliminarla del vector
+                    var imagenSeleccionada = $(imagenes[indiceAleatorio]).clone();
+                    
+                    // Añadir la imagen a la celda
+                    $(this).append(imagenSeleccionada);
+                }
+            });
+        });
+        
+        // Función para cargar las imágenes en el vector
+        function cargarImagenes() {
+            // Crear objetos de imagen y añadirlos al vector
+            // ATENCIÓN: AQUÍ DEBES REEMPLAZAR ESTA RUTA POR LA RUTA ABSOLUTA DE TUS IMÁGENES
+            var rutaBase = "C:/Users/dmaic/Documents/Lenguaje de marcas/Segunda/Examen_DavidMaicasValero/Imagenes/";
+            
+            for (var i = 1; i <= 4; i++) {
+                var img = $("<img>", {
+                    src: rutaBase + "Junimo" + i + ".png",
+                    width: "100%",
+                    height: "100%",
+                    css: {
+                        "object-fit": "contain",
+                        "display": "block"
+                    }
+                });
+                
+                imagenes.push(img);
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 30px;
+            background-color: #f0f0f0;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            border-collapse: collapse;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        td {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #375F85;
+            background-color: #C9D7E6;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        td:hover {
+            background-color: #E8EEF4;
+        }
+        
+        .instrucciones {
+            margin-top: 30px;
+            color: #666;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Tabla con Imágenes</h1>
+    
+    <table>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+    </table>
+    
+    <div class="instrucciones">
+        <p>Haz clic en una celda para añadir una imagen.</p>
+        <p>Cada vez que hagas clic, se seleccionará una imagen aleatoria de los Junimos.</p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<html>
+<head>
+        <title> Página web de repaso </title>
+<script language="JavaScript">
+var numero = 1;
+function siguiente() {
+        numero++;
+        if(numero > 3) numero = 1;
+        imagen.src = "imagenes/imagen" + numero + ".jpg";
+}
+function anterior() {
+        numero--;
+        if(numero == 0) numero = 3;
+        imagen.src = "imagenes/imagen" + numero + ".jpg";
+}
+</script>
+<style type="text/css">
+img{position: absolute}
+input{position: absolute}
+</style>
+</head>
+<body>
+<h1 align="center">GALERÍA DE IMAGENES</h1>
+<img id="imagen" src="imagenes/imagen0.jpg" id="imagen" style="left:400px; top:50" width="150">
+<input type="button" onclick="siguiente()" value="Siguiente" style="left: 475px; top:300">
+<input type="button" onclick="anterior()" value="Anterior"  style="left: 400px; top:300">
+</body>
+</html>

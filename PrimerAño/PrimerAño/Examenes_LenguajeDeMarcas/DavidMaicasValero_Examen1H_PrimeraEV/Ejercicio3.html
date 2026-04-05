@@ -1,0 +1,79 @@
+<!--Crea una web en la que tienes 4 imágenes en una tabla vertical de 4*1 celdas. Cada celda contiene una imagen. A la derecha tienes otra tabla de 4*1 vacía. Cada vez que hagas click en una imagen de la izquierda, esta pasará  a la tabla de la derecha(aunque no en su misma posición) y desaparecerá de la tabla de la izquierda-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mover imágenes entre tablas</title>
+    <style>
+        body {
+            margin-left: 40%;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px;
+            display: inline-block;
+        }
+
+        td {
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            border: 1px solid #000;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+    <script>
+        function moverImagen(imagen) {
+            
+            let celdasDerecha = document.querySelectorAll("#tablaDerecha td");
+
+            for (let celda of celdasDerecha) {
+                
+                if (celda.innerHTML === "") {
+                    celda.innerHTML = `<img src="${imagen.src}" onclick="moverImagen(this)">`;
+                    imagen.parentNode.innerHTML = "";
+                    return; 
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Tablas con imágenes MUY graciosas</h1>
+    <table id="tablaIzquierda">
+        <tr>
+            <td><img src="Imagenes/imagen1.png" onclick="moverImagen(this)"></td>
+        </tr>
+        <tr>
+            <td><img src="Imagenes/imagen2.png" onclick="moverImagen(this)"></td>
+        </tr>
+        <tr>
+            <td><img src="Imagenes/imagen3.png" onclick="moverImagen(this)"></td>
+        </tr>
+        <tr>
+            <td><img src="Imagenes/imagen4.png" onclick="moverImagen(this)"></td>
+        </tr>
+    </table>
+
+    <table id="tablaDerecha">
+        <tr>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+        </tr>
+    </table>
+</body>
+</html>

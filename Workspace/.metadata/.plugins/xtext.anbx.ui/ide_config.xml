@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<entry key=""></entry>
+<entry key="UPDATE_TOOLS_AUTOCHECK">true</entry>
+<entry key="LAST_UPDATE_CHECK_DATE">2025-09-29</entry>
+<entry key="TIMEOUT_MINUTES">0</entry>
+<entry key="COLORATION_CONSOLE">true</entry>
+<entry key="PATHTYPES_PERMISSIONS_AUTOCHECK">true</entry>
+<entry key="Help_BOUNDS">536,331,464,154</entry>
+<entry key="OFMC_AUTOCHECK_ONESESSION">true</entry>
+<entry key="MAX_THREADS">4</entry>
+</properties>

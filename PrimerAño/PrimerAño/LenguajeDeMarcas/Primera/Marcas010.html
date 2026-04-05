@@ -1,0 +1,46 @@
+<html></html>
+<head>
+        <title> Tres en raya (fase 2)</title>
+<style type="text/css">
+.val{
+    width: 30;
+    height: 35;
+    background-color: yellow;
+    text-align: center;
+}
+.noval {
+    width: 30;
+    height: 35;
+    background-color: lime;
+    text-align: center;
+}
+</style>
+<script language="JavaScript">
+var n = 0;
+function cambiar(){
+   if(event.srcElement.tagName == "TD") { 
+        if(n == 0)
+            event.srcElement.innerHTML = "<img src=imagenes/cruz.png height=35>";
+        else
+            event.srcElement.innerHTML = "<img src=imagenes/circulo.jpg height=35>";
+            
+            n = (n + 1)  % 2;
+          }         
+}
+</script>
+</head>
+<body onclick="cambiar()">
+<h1 align="center"> Juego de las tres en raya</h1>
+<table align="center" border="5" cellspacing="5">
+<tr>
+    <td class="val"></td><td class="val"></td><td class="val"></td>
+</tr>   
+<tr>
+    <td class="val"></td><td class="val"></td><td class="val"></td>
+</tr>
+<tr>
+    <td class="val"></td><td class="val"></td><td class="val"></td>
+</tr>
+</table> 
+</body>
+</html>
